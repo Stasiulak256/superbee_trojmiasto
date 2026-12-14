@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superbee</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #09090b;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 25px;
+    }
+    #dodge-konfigurator {
+      width: 100%;
+      max-width: 1280px;
+      background: #18181b;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .main-layout {
+      display: grid;
+      grid-template-columns: 270px 250px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .panel-box {
+      background: #202024;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #2e2e33;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .panel-box h3 {
+      margin: 0 0 2px 0;
+      font-size: 15px;
+      color: #ef4444;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .wybor-grupa label {
+      display: block;
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .select-opcja {
+      width: 100%;
+      background: #27272a;
+      color: #ffffff;
+      border: 2px solid #3f3f46;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .select-opcja:hover, .select-opcja:focus {
+      border-color: #ef4444;
+    }
+    .btn-dodatek {
+      width: 100%;
+      background: #27272a;
+      color: #ffffff;
+      border: 2px solid #3f3f46;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-dodatek:hover {
+      border-color: #71717a;
+    }
+    .btn-dodatek.aktywny {
+      border-color: #ef4444;
+      background: #323238;
+    }
+        .dropdown-dodatki {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      background: #18181b;
+      border: 2px solid #3f3f46;
+      border-radius: 8px;
+      padding: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .dropdown-dodatki.otwarty {
+      display: flex;
+    }
+    .panel-prawy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .podglad-box {
+      padding: 0;
+      margin: 0;
+      line-height: 0;
+    }
+    .paleta-sekcja strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .paleta-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .probka-koloru {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #27272a;
+      border: 2px solid #3f3f46;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .probka-koloru:hover {
+      border-color: #a1a1aa;
+    }
+    .kropka {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    @media (max-width: 980px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="dodge-konfigurator">
+  <div class="main-layout">
+    <div class="panel-box">
+      <h3>Dodatki</h3>
+      <div class="wybor-grupa">
+        <label for="select-maska">Maska</label>
+        <select id="select-maska" class="select-opcja"></select>
+      </div>
+      <div class="wybor-grupa" style="position: relative;">
+        <label>Dodatki</label>
+        <button type="button" id="btn-otworz-dodatki" class="select-opcja" style="display: flex; justify-content: space-between; align-items: center;">
+          <span id="tekst-dodatki">Wybierz dodatki (0)</span>
+          <span id="strzalka-dodatki">▼</span>
+        </button>
+        <div id="lista-dodatkow" class="dropdown-dodatki"></div>
+      </div>
+      <div class="wybor-grupa">
+        <label for="select-emblemat">Emblematy</label>
+        <select id="select-emblemat" class="select-opcja"></select>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3>Model i Wersja</h3>
+      <div class="wybor-grupa">
+        <label for="select-marka">1. Marka</label>
+        <select id="select-marka" class="select-opcja"></select>
+      </div>
+      <div class="wybor-grupa">
+        <label for="select-model">2. Model</label>
+        <select id="select-model" class="select-opcja"></select>
+      </div>
+      <div class="wybor-grupa">
+        <label for="select-wersja">3. Wersja</label>
+        <select id="select-wersja" class="select-opcja"></select>
+      </div>
+    </div>
+
+    <div class="panel-prawy">
+      <div style="background: #202024; border: 1px solid #2e2e33; border-radius: 10px; overflow: hidden;">
+        <div style="padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e33;">
+          <strong style="font-size: 13px; color: #a1a1aa; text-transform: uppercase;">Sceneria / Tło:</strong>
+          <select id="select-tlo" class="select-opcja" style="width: auto; padding: 6px 12px;"></select>
+        </div>
+        <div class="podglad-box">
+          <canvas id="auto-canvas" style="width: 100%; height: auto; display: block; image-rendering: pixelated;"></canvas>
+        </div>
+      </div>
+
+      <div class="paleta-sekcja">
+        <strong>Lakier:</strong>
+        <div id="paleta-lakierow" class="paleta-lista"></div>
+      </div>
+
+      <div class="paleta-sekcja">
+        <strong>Felgi:</strong>
+        <div id="paleta-felg" class="paleta-lista"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const canvas = document.getElementById('auto-canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  const TLA = [
+    { nazwa: 'Koło (Gdańsk)', plik: 'tlo_kolo.png',    kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'MaxPB',         plik: 'tlo_maxpb.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Orlen',         plik: 'tlo_orlen.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Parking',       plik: 'tlo_parking.png', kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Czyste Białe',  plik: '',                kolor: '#ffffff', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 }
+  ];
+
+  const BAZA_AUT = {
+    'Dodge': {
+      'Challenger III': {
+        maski: [
+          { nazwa: 'Performance Hood', plik: '' },
+          { nazwa: 'T/A hood',         plik: 'maska_challenger_ta.png' }
+        ],
+        wersje: [
+          {
+            nazwa: 'Standard',
+            plik: 'challenger_III_standard.png',
+            dodatki: [
+              { nazwa: 'T/A Side Stripe', plik: 'naklejka_ta.png' },
+              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
+              { nazwa: 'jakaś 226', plik: 'jakas_226.png' },
+              { nazwa: 'jakaś 227', plik: 'jakas_227.png' },
+            ],
+            emblematy: [{ nazwa: 'Brak', plik: '' }]
+          },
+          {
+            nazwa: 'Halogen',
+            plik: 'challenger_III_halogen.png',
+            dodatki: [
+              { nazwa: 'T/A Side Stripe', plik: 'naklejka_ta.png' },
+              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
+              { nazwa: 'jakaś 238', plik: 'jakas_238.png' },
+              { nazwa: 'jakaś 239', plik: 'jakas_239.png' },
+            ],
+            emblematy: [{ nazwa: 'Brak', plik: '' }]
+          },
+          {
+            nazwa: 'Widebody',
+            plik: 'challenger_III_wb.png',
+            dodatki: [
+              { nazwa: 'T/A Widebody Side Stripe', plik: 'naklejka_ta_wb.png' },
+              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
+              { nazwa: 'jakaś 250', plik: 'jakas_250.png' },
+              { nazwa: 'jakaś 251', plik: 'jakas_251.png' },
+            ],
+            emblematy: [{ nazwa: 'Brak', plik: '' }]
+          }
+        ]
+      },
+      'Charger VII': {
+        maski: [{ nazwa: 'Performance Hood', plik: '' }],
+        wersje: [
+          { nazwa: 'Standard', plik: 'charger.png',    dodatki: [], emblematy: [{ nazwa: 'Brak', plik: '' }] },
+          { nazwa: 'Widebody', plik: 'charger_wb.png', dodatki: [], emblematy: [{ nazwa: 'Brak', plik: '' }] }
+        ]
+      }
+    }
+  };
+
+  const KLUCZE_HEX = {
+    lakier:    '#ff0000',
+    cien1:     '#00ff00',
+    cien2:     '#0000ff',
+    cien3:     '#ffff00',
+    felgi:     '#00ffff',
+    felgiCien: '#ff00ff'
+  };
+
+  const LAKIERY_DODGE = [
+    { nazwa: 'TorRed',           c0: '#e61923', c1: '#c4121b', c2: '#940a11', c3: '#590307' },
+    { nazwa: 'Go Mango',         c0: '#ff5114', c1: '#db400b', c2: '#a62c03', c3: '#661800' },
+    { nazwa: 'Hemi Orange',      c0: '#f56218', c1: '#d14e0d', c2: '#9c3605', c3: '#5e1d00' },
+    { nazwa: 'Yellow Jacket',    c0: '#f5cc14', c1: '#d4ae0b', c2: '#9e8003', c3: '#614d00' },
+    { nazwa: 'Sublime',          c0: '#9be854', c1: '#7bc938', c2: '#569c1e', c3: '#31630b' },
+    { nazwa: 'Green Go',         c0: '#28b838', c1: '#1d962b', c2: '#11691b', c3: '#073b0c' },
+    { nazwa: 'B5 Blue',          c0: '#1282db', c1: '#0c69b5', c2: '#064982', c3: '#02284a' },
+    { nazwa: 'White Knuckle',    c0: '#f2f4f7', c1: '#d7dce3', c2: '#aeb5bf', c3: '#757c87' },
+    { nazwa: 'Destroyer Grey',   c0: '#7a8087', c1: '#63686e', c2: '#464a4f', c3: '#282b2e' },
+    { nazwa: 'Smoke Show',       c0: '#b8c0c7', c1: '#9aa2ab', c2: '#767e87', c3: '#4f555c' },
+    { nazwa: 'Pitch Black',      c0: '#1f2024', c1: '#16171a', c2: '#0d0e10', c3: '#040405' },
+    { nazwa: 'Redline Pearl',    c0: '#d41c2c', c1: '#8f0b17', c2: '#59030b', c3: '#2e0105' },
+    { nazwa: 'Octane Red',       c0: '#8f1120', c1: '#570610', c2: '#330208', c3: '#170003' },
+    { nazwa: 'Sinamon Stick',    c0: '#c95624', c1: '#993911', c2: '#662006', c3: '#360d01' },
+    { nazwa: 'Gold Rush',        c0: '#f5c242', c1: '#cc971d', c2: '#946809', c3: '#593b02' },
+    { nazwa: 'F8 Green',         c0: '#53785a', c1: '#38543e', c2: '#223626', c3: '#101c13' },
+    { nazwa: 'Frostbite',        c0: '#1e69bd', c1: '#0e4280', c2: '#06264d', c3: '#021024' },
+    { nazwa: 'IndiGo Blue',      c0: '#2154b8', c1: '#143885', c2: '#0a2054', c3: '#030c29' },
+    { nazwa: 'Jazz Blue',        c0: '#233b66', c1: '#142442', c2: '#091224', c3: '#03060f' },
+    { nazwa: 'Plum Crazy',       c0: '#742ec2', c1: '#481582', c2: '#29084f', c3: '#120226' },
+    { nazwa: 'Hellraisin',       c0: '#4a194f', c1: '#290b2c', c2: '#140317', c3: '#070108' },
+    { nazwa: 'Furious Fuchsia',  c0: '#de267c', c1: '#96114f', c2: '#5e062f', c3: '#2e0116' },
+    { nazwa: 'Triple Nickel',    c0: '#cfd5de', c1: '#8b929c', c2: '#575c63', c3: '#2d3036' },
+    { nazwa: 'Granite Crystal',  c0: '#646a73', c1: '#41464d', c2: '#25282c', c3: '#101214' },
+    { nazwa: 'Maximum Steel',    c0: '#323c47', c1: '#1a2026', c2: '#0d1114', c3: '#040608' }
+  ];
+
+  const FELGI_DODGE = [
+    { nazwa: 'Black Noise / Satin Black',    f0: '#2d2f34', f1: '#141518' },
+    { nazwa: 'Lights Out / Low Gloss Black', f0: '#35383e', f1: '#16171b' },
+    { nazwa: 'Gloss Black',                  f0: '#4a4e57', f1: '#0a0b0d' },
+    { nazwa: 'Granite Crystal',              f0: '#4e5259', f1: '#232529' },
+    { nazwa: 'Satin Carbon',                 f0: '#646973', f1: '#35383e' },
+    { nazwa: 'Warp Speed Granite',           f0: '#7a808a', f1: '#383b42' },
+    { nazwa: 'Hyper Black (Dark Chrome)',    f0: '#9ba1ab', f1: '#2a2d33' },
+    { nazwa: 'Brass Monkey (Matte Bronze)',  f0: '#8c6d46', f1: '#45331d' },
+    { nazwa: 'Fine Silver / Painted Silver', f0: '#c7ccd4', f1: '#757a82' },
+    { nazwa: 'Polished / Forged Aluminum',   f0: '#e8ecf2', f1: '#7d838c' }
+  ];
+    let aktualneKolory = {
+    lakier:    LAKIERY_DODGE[0].c0,
+    cien1:     LAKIERY_DODGE[0].c1,
+    cien2:     LAKIERY_DODGE[0].c2,
+    cien3:     LAKIERY_DODGE[0].c3,
+    felgi:     FELGI_DODGE[0].f0,
+    felgiCien: FELGI_DODGE[0].f1
+  };
+
+  let warstwy = { tlo: null, baza: null, maska: null, dodatki: [], emblemat: null };
+  let aktywnePlikiDodatkow = new Set();
+
+  const selectMarka      = document.getElementById('select-marka');
+  const selectModel      = document.getElementById('select-model');
+  const selectWersja     = document.getElementById('select-wersja');
+  const selectMaska      = document.getElementById('select-maska');
+  const selectEmblemat   = document.getElementById('select-emblemat');
+  const selectTlo        = document.getElementById('select-tlo');
+  const kontenerDodatkow = document.getElementById('lista-dodatkow');
+    const btnOtworzDodatki = document.getElementById('btn-otworz-dodatki');
+  const tekstDodatki     = document.getElementById('tekst-dodatki');
+  const strzalkaDodatki  = document.getElementById('strzalka-dodatki');
+
+  btnOtworzDodatki.addEventListener('click', () => {
+    const czyOtwarty = kontenerDodatkow.classList.toggle('otwarty');
+    strzalkaDodatki.textContent = czyOtwarty ? '▲' : '▼';
+  });
+
+  function aktualizujLicznikDodatkow() {
+    const ile = aktywnePlikiDodatkow.size;
+    tekstDodatki.textContent = ile > 0 ? `Wybrano dodatki (${ile})` : 'Wybierz dodatki (0)';
+  }
+
+  TLA.forEach((t, index) => {
+    const opt = document.createElement('option');
+    opt.value = index;
+    opt.textContent = t.nazwa;
+    selectTlo.appendChild(opt);
+  });
+  selectTlo.addEventListener('change', odswiezWarstwy);
+
+  function zaladujObraz(sciezka) {
+    return new Promise(resolve => {
+      if (!sciezka) return resolve(null);
+      const obrazek = new Image();
+      obrazek.onload = () => resolve(obrazek);
+      obrazek.onerror = () => resolve(null);
+      obrazek.src = sciezka;
+    });
+  }
+
+  async function odswiezWarstwy() {
+    const wybraneTlo = TLA[selectTlo.value] || TLA[0];
+    const plikiDodatkow = Array.from(aktywnePlikiDodatkow);
+
+    const [tlo, baza, maska, emblemat, ...zaladowaneDodatki] = await Promise.all([
+      zaladujObraz(wybraneTlo.plik),
+      zaladujObraz(selectWersja.value),
+      zaladujObraz(selectMaska.value),
+      zaladujObraz(selectEmblemat.value),
+      ...plikiDodatkow.map(plik => zaladujObraz(plik))
+    ]);
+
+    warstwy.tlo = tlo;
+    warstwy.baza = baza;
+    warstwy.maska = maska;
+    warstwy.emblemat = emblemat;
+    warstwy.dodatki = zaladowaneDodatki.filter(Boolean);
+    przerysujAuto();
+  }
+
+  function wypelnijSelect(elementSelect, lista) {
+    elementSelect.innerHTML = '';
+    (lista || []).forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item.plik;
+      opt.textContent = item.nazwa;
+      elementSelect.appendChild(opt);
+    });
+  }
+
+  function zaladujMarki() {
+    selectMarka.innerHTML = '';
+    Object.keys(BAZA_AUT).forEach(marka => {
+      const opt = document.createElement('option');
+      opt.value = marka;
+      opt.textContent = marka;
+      selectMarka.appendChild(opt);
+    });
+    zaladujModele();
+  }
+
+  function zaladujModele() {
+    const modele = BAZA_AUT[selectMarka.value] || {};
+    selectModel.innerHTML = '';
+    Object.keys(modele).forEach(model => {
+      const opt = document.createElement('option');
+      opt.value = model;
+      opt.textContent = model;
+      selectModel.appendChild(opt);
+    });
+    zaladujOpcjeModelu();
+  }
+
+  function zaladujOpcjeModelu() {
+    const dane = (BAZA_AUT[selectMarka.value] && BAZA_AUT[selectMarka.value][selectModel.value]) || {};
+    wypelnijSelect(selectWersja, dane.wersje);
+    wypelnijSelect(selectMaska, dane.maski);
+    zaladujDodatkiWersji();
+  }
+
+function zaladujDodatkiWersji() {
+    const dane = (BAZA_AUT[selectMarka.value] && BAZA_AUT[selectMarka.value][selectModel.value]) || {};
+    const wybrana = (dane.wersje || []).find(w => w.plik === selectWersja.value);
+
+    aktywnePlikiDodatkow.clear();
+    kontenerDodatkow.innerHTML = '';
+    aktualizujLicznikDodatkow();
+
+    const lista = (wybrana && wybrana.dodatki) || [];
+    if (lista.length === 0) {
+      kontenerDodatkow.innerHTML = '<span style="font-size:12px; color:#71717a;">Brak dodatków dla tej wersji</span>';
+    } else {
+      lista.forEach(item => {
+        if (!item.plik) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-dodatek';
+        btn.innerHTML = `<span>${item.nazwa}</span> <span class="status">+</span>`;
+        btn.onclick = () => {
+          if (aktywnePlikiDodatkow.has(item.plik)) {
+            aktywnePlikiDodatkow.delete(item.plik);
+            btn.classList.remove('aktywny');
+            btn.querySelector('.status').textContent = '+';
+          } else {
+            aktywnePlikiDodatkow.add(item.plik);
+            btn.classList.add('aktywny');
+            btn.querySelector('.status').textContent = '✓';
+          }
+          aktualizujLicznikDodatkow();
+          odswiezWarstwy();
+        };
+        kontenerDodatkow.appendChild(btn);
+      });
+    }
+
+    wypelnijSelect(selectEmblemat, wybrana ? wybrana.emblematy : []);
+    odswiezWarstwy();
+  }
+
+  selectMarka.addEventListener('change', zaladujModele);
+  selectModel.addEventListener('change', zaladujOpcjeModelu);
+  selectWersja.addEventListener('change', zaladujDodatkiWersji);
+  selectMaska.addEventListener('change', odswiezWarstwy);
+  selectEmblemat.addEventListener('change', odswiezWarstwy);
+
+  LAKIERY_DODGE.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'probka-koloru';
+    btn.innerHTML = `<span class="kropka" style="background:${item.c0}"></span> ${item.nazwa}`;
+    btn.onclick = () => {
+      aktualneKolory.lakier = item.c0;
+      aktualneKolory.cien1  = item.c1;
+      aktualneKolory.cien2  = item.c2;
+      aktualneKolory.cien3  = item.c3;
+      przerysujAuto();
+    };
+    document.getElementById('paleta-lakierow').appendChild(btn);
+  });
+
+  FELGI_DODGE.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'probka-koloru';
+    btn.innerHTML = `<span class="kropka" style="background:${item.f0}"></span> ${item.nazwa}`;
+    btn.onclick = () => {
+      aktualneKolory.felgi     = item.f0;
+      aktualneKolory.felgiCien = item.f1;
+      przerysujAuto();
+    };
+    document.getElementById('paleta-felg').appendChild(btn);
+  });
+
+  function hexNaRgb(hex) {
+    const num = parseInt(hex.replace('#', ''), 16);
+    return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+  }
+
+  function czyPasuje(r, g, b, kluczRgb, tol = 40) {
+    return Math.abs(r - kluczRgb.r) <= tol &&
+           Math.abs(g - kluczRgb.g) <= tol &&
+           Math.abs(b - kluczRgb.b) <= tol;
+  }
+
+  function przerysujAuto() {
+    if (!warstwy.baza) return;
+    const tloObj = TLA[selectTlo.value] || TLA[0];
+
+    const bufor = document.createElement('canvas');
+    bufor.width = warstwy.baza.width;
+    bufor.height = warstwy.baza.height;
+    const bCtx = bufor.getContext('2d');
+
+    bCtx.drawImage(warstwy.baza, 0, 0);
+    if (warstwy.maska) bCtx.drawImage(warstwy.maska, 0, 0);
+
+    try {
+      const obraz = bCtx.getImageData(0, 0, bufor.width, bufor.height);
+      const data = obraz.data;
+      const kluczeRgb = {};
+      const doceloweRgb = {};
+
+      for (const strefa in KLUCZE_HEX) {
+        kluczeRgb[strefa]   = hexNaRgb(KLUCZE_HEX[strefa]);
+        doceloweRgb[strefa] = hexNaRgb(aktualneKolory[strefa]);
+      }
+
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] === 0) continue;
+        for (const strefa in kluczeRgb) {
+          if (czyPasuje(data[i], data[i + 1], data[i + 2], kluczeRgb[strefa])) {
+            data[i]     = doceloweRgb[strefa].r;
+            data[i + 1] = doceloweRgb[strefa].g;
+            data[i + 2] = doceloweRgb[strefa].b;
+            break;
+          }
+        }
+      }
+      bCtx.putImageData(obraz, 0, 0);
+    } catch (e) {
+      console.error('Uruchom plik przez serwer (np. Live Server), aby odblokować edycję pikseli.');
+    }
+
+    warstwy.dodatki.forEach(dodatekImg => {
+      bCtx.drawImage(dodatekImg, 0, 0);
+    });
+    if (warstwy.emblemat) bCtx.drawImage(warstwy.emblemat, 0, 0);
+
+    if (warstwy.tlo) {
+      const sTlo = tloObj.skalaTla || 1;
+      const sAuto = tloObj.skalaAuta || 2;
+      canvas.width = warstwy.tlo.width * sTlo;
+      canvas.height = warstwy.tlo.height * sTlo;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(warstwy.tlo, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bufor, tloObj.posX, tloObj.posY, bufor.width * sAuto, bufor.height * sAuto);
+    } else {
+      const sAuto = tloObj.skalaAuta || 2;
+      canvas.width = 256;
+      canvas.height = 256;
+      ctx.fillStyle = tloObj.kolor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(bufor, tloObj.posX, tloObj.posY, bufor.width * sAuto, bufor.height * sAuto);
+    }
+  }
+
+  zaladujMarki();
+</script>
+</body>
+</html>
