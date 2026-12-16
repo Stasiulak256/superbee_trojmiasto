@@ -220,11 +220,11 @@
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
   const TLA = [
-    { nazwa: 'Koło (Gdańsk)', plik: 'tlo_kolo.png',    kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
-    { nazwa: 'MaxPB',         plik: 'tlo_maxpb.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
-    { nazwa: 'Orlen',         plik: 'tlo_orlen.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
-    { nazwa: 'Parking',       plik: 'tlo_parking.png', kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
-    { nazwa: 'Czyste Białe',  plik: '',                kolor: '#ffffff', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 }
+    { nazwa: 'Koło (Gdańsk)',       plik: 'tlo_kolo.png',    kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Max Premium Burgers', plik: 'tlo_maxpb.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Orlen',               plik: 'tlo_orlen.png',   kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Parking',             plik: 'tlo_parking.png', kolor: '#121215', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 },
+    { nazwa: 'Czyste Białe',        plik: '',                kolor: '#ffffff', posX: 0, posY: 65, skalaTla: 1, skalaAuta: 2 }
   ];
 
   const BAZA_AUT = {
@@ -240,9 +240,9 @@
             plik: 'challenger_III_standard.png',
             dodatki: [
               { nazwa: 'T/A Side Stripe', plik: 'naklejka_ta.png' },
-              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Wicker Bill Spoiler', plik: 'wicker_bill_spoiler.png' },
               { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
-              { nazwa: 'jakaś 226', plik: 'jakas_226.png' },
+              { nazwa: 'Oklejony Czarny Dach', plik: 'challenger_black_roof.png' },
               { nazwa: 'jakaś 227', plik: 'jakas_227.png' },
             ],
             emblematy: [{ nazwa: 'Brak', plik: '' }]
@@ -252,9 +252,9 @@
             plik: 'challenger_III_halogen.png',
             dodatki: [
               { nazwa: 'T/A Side Stripe', plik: 'naklejka_ta.png' },
-              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Wicker Bill Spoiler', plik: 'wicker_bill_spoiler.png' },
               { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
-              { nazwa: 'jakaś 238', plik: 'jakas_238.png' },
+              { nazwa: 'Oklejony Czarny Dach', plik: 'challenger_black_roof.png' },
               { nazwa: 'jakaś 239', plik: 'jakas_239.png' },
             ],
             emblematy: [{ nazwa: 'Brak', plik: '' }]
@@ -264,20 +264,36 @@
             plik: 'challenger_III_wb.png',
             dodatki: [
               { nazwa: 'T/A Widebody Side Stripe', plik: 'naklejka_ta_wb.png' },
-              { nazwa: 'Wicker Bill', plik: 'wicker_bill_spoiler.png' },
+              { nazwa: 'Wicker Bill Spoiler', plik: 'wicker_bill_spoiler.png' },
               { nazwa: 'Flaga Południa', plik: 'flaga_poludnia.png' },
-              { nazwa: 'jakaś 250', plik: 'jakas_250.png' },
+              { nazwa: 'Oklejony Czarny Dach', plik: 'challenger_black_roof.png' },
               { nazwa: 'jakaś 251', plik: 'jakas_251.png' },
             ],
             emblematy: [{ nazwa: 'Brak', plik: '' }]
           }
         ]
       },
+      
       'Charger VII': {
         maski: [{ nazwa: 'Performance Hood', plik: '' }],
         wersje: [
           { nazwa: 'Standard', plik: 'charger.png',    dodatki: [], emblematy: [{ nazwa: 'Brak', plik: '' }] },
           { nazwa: 'Widebody', plik: 'charger_wb.png', dodatki: [], emblematy: [{ nazwa: 'Brak', plik: '' }] }
+        ]
+      }
+    },
+        'Cadillac': {
+      'Escalade III': {
+        maski: [
+          { nazwa: 'Seryjna', plik: '' }
+        ],
+        wersje: [
+          {
+            nazwa: 'Platinum',
+            plik: 'escalade_III_platinum.png',
+            dodatki: [],
+            emblematy: [{ nazwa: 'Brak', plik: '' }]
+          }
         ]
       }
     }
@@ -332,6 +348,88 @@
     { nazwa: 'Fine Silver / Painted Silver', f0: '#c7ccd4', f1: '#757a82' },
     { nazwa: 'Polished / Forged Aluminum',   f0: '#e8ecf2', f1: '#7d838c' }
   ];
+  const LAKIERY_CADILLAC = [
+    // CZARNE I SZARE
+    { nazwa: 'Black Raven / Onyx Black',            c0: '#16171a', c1: '#0e0f12', c2: '#070709', c3: '#020203' },
+    { nazwa: 'Black Diamond Tricoat',               c0: '#202226', c1: '#15161a', c2: '#0b0c0e', c3: '#030405' },
+    { nazwa: 'Carbon Flash Metallic',               c0: '#27292e', c1: '#1a1c20', c2: '#0f1012', c3: '#050506' },
+    { nazwa: 'Stealth Gray Metallic',               c0: '#4e545c', c1: '#353940', c2: '#202326', c3: '#0e0f12' },
+    { nazwa: 'Graystone Metallic',                  c0: '#6e737a', c1: '#4d5157', c2: '#303338', c3: '#17181a' },
+    { nazwa: 'Mocha Steel Metallic',                c0: '#5e5854', c1: '#423e3b', c2: '#292624', c3: '#141211' },
+
+    // BIAŁE I SREBRNE
+    { nazwa: 'White Diamond Tricoat',               c0: '#f2efe9', c1: '#dcd8cf', c2: '#b8b3a8', c3: '#827e74' },
+    { nazwa: 'Olympic White / Summit White',        c0: '#f5f7fa', c1: '#dce0e6', c2: '#b0b6bf', c3: '#7a808a' },
+    { nazwa: 'Radiant Silver / Switchblade Silver', c0: '#c9cfd6', c1: '#9aa1ab', c2: '#6b717a', c3: '#3e4247' },
+    { nazwa: 'Silver Coast Metallic',               c0: '#cfc9be', c1: '#a39e93', c2: '#757168', c3: '#45423d' },
+
+    // CZERWONE
+    { nazwa: 'Crystal Red Tintcoat',                c0: '#8f111e', c1: '#610912', c2: '#3b0309', c3: '#1a0104' },
+    { nazwa: 'Red Jewel Tintcoat',                  c0: '#ab1625', c1: '#750c17', c2: '#47050c', c3: '#210104' },
+
+    // BEŻOWE I ZŁOTE
+    { nazwa: 'Gold Mist Metallic',                  c0: '#c7b899', c1: '#9c8e73', c2: '#6e634e', c3: '#40392c' },
+
+    // NIEBIESKIE
+    { nazwa: 'Imperial Blue Metallic',              c0: '#162c54', c1: '#0e1d38', c2: '#071021', c3: '#02060d' },
+    // SPECJALNE
+    { nazwa: 'Mary Kay Pink Pearl',                 c0: '#f2c4d4', c1: '#cfa1b1', c2: '#9e7584', c3: '#694955' }
+  ];
+
+  const FELGI_CADILLAC = [
+    { nazwa: '22" Chrome (Platinum)', f0: '#eef2f7', f1: '#7d8590' }
+  ];
+
+  function odswiezPaletyMarki() {
+    const czyCadillac = selectMarka.value === 'Cadillac';
+    const lakiery = czyCadillac ? LAKIERY_CADILLAC : LAKIERY_DODGE;
+    const felgi   = czyCadillac ? FELGI_CADILLAC   : FELGI_DODGE;
+
+    const boxLakiery = document.getElementById('paleta-lakierow');
+    const boxFelgi   = document.getElementById('paleta-felg');
+    const sekcjaFelg = boxFelgi.parentElement;
+
+    boxLakiery.innerHTML = '';
+    boxFelgi.innerHTML   = '';
+
+    lakiery.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'probka-koloru';
+      btn.innerHTML = `<span class="kropka" style="background:${item.c0}"></span> ${item.nazwa}`;
+      btn.onclick = () => {
+        aktualneKolory.lakier = item.c0;
+        aktualneKolory.cien1  = item.c1;
+        aktualneKolory.cien2  = item.c2;
+        aktualneKolory.cien3  = item.c3;
+        przerysujAuto();
+      };
+      boxLakiery.appendChild(btn);
+    });
+
+    if (felgi.length <= 1) {
+      sekcjaFelg.style.display = 'none';
+    } else {
+      sekcjaFelg.style.display = 'block';
+      felgi.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'probka-koloru';
+        btn.innerHTML = `<span class="kropka" style="background:${item.f0}"></span> ${item.nazwa}`;
+        btn.onclick = () => {
+          aktualneKolory.felgi     = item.f0;
+          aktualneKolory.felgiCien = item.f1;
+          przerysujAuto();
+        };
+        boxFelgi.appendChild(btn);
+      });
+    }
+
+    aktualneKolory.lakier    = lakiery[0].c0;
+    aktualneKolory.cien1     = lakiery[0].c1;
+    aktualneKolory.cien2     = lakiery[0].c2;
+    aktualneKolory.cien3     = lakiery[0].c3;
+    aktualneKolory.felgi     = felgi[0].f0;
+    aktualneKolory.felgiCien = felgi[0].f1;
+  }
     let aktualneKolory = {
     lakier:    LAKIERY_DODGE[0].c0,
     cien1:     LAKIERY_DODGE[0].c1,
@@ -433,6 +531,7 @@
       opt.textContent = model;
       selectModel.appendChild(opt);
     });
+    odswiezPaletyMarki();
     zaladujOpcjeModelu();
   }
 
@@ -487,32 +586,6 @@ function zaladujDodatkiWersji() {
   selectWersja.addEventListener('change', zaladujDodatkiWersji);
   selectMaska.addEventListener('change', odswiezWarstwy);
   selectEmblemat.addEventListener('change', odswiezWarstwy);
-
-  LAKIERY_DODGE.forEach(item => {
-    const btn = document.createElement('button');
-    btn.className = 'probka-koloru';
-    btn.innerHTML = `<span class="kropka" style="background:${item.c0}"></span> ${item.nazwa}`;
-    btn.onclick = () => {
-      aktualneKolory.lakier = item.c0;
-      aktualneKolory.cien1  = item.c1;
-      aktualneKolory.cien2  = item.c2;
-      aktualneKolory.cien3  = item.c3;
-      przerysujAuto();
-    };
-    document.getElementById('paleta-lakierow').appendChild(btn);
-  });
-
-  FELGI_DODGE.forEach(item => {
-    const btn = document.createElement('button');
-    btn.className = 'probka-koloru';
-    btn.innerHTML = `<span class="kropka" style="background:${item.f0}"></span> ${item.nazwa}`;
-    btn.onclick = () => {
-      aktualneKolory.felgi     = item.f0;
-      aktualneKolory.felgiCien = item.f1;
-      przerysujAuto();
-    };
-    document.getElementById('paleta-felg').appendChild(btn);
-  });
 
   function hexNaRgb(hex) {
     const num = parseInt(hex.replace('#', ''), 16);
